@@ -3,171 +3,338 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCity 隐私政策</title>
+  <meta
+    name="description"
+    content="OCity / 小森邻隐私政策静态页面，适用于应用包名 com.ocity.ocity。"
+  />
+  <title>OCity / 小森邻隐私政策</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f1eb;
+      --paper: rgba(255, 252, 247, 0.9);
+      --text: #2a241f;
+      --muted: #786b61;
+      --line: rgba(79, 61, 47, 0.12);
+      --accent: #3d7a6b;
+      --accent-soft: rgba(61, 122, 107, 0.1);
+      --warning: #9d5b31;
+      --shadow: 0 24px 60px rgba(62, 45, 31, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-                   "Microsoft YaHei", sans-serif;
-      background: #f7f8fa;
-      color: #333;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(84, 139, 125, 0.15), transparent 34%),
+        radial-gradient(circle at top right, rgba(214, 175, 130, 0.18), transparent 28%),
+        linear-gradient(180deg, #f7f3ed 0%, var(--bg) 100%);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       line-height: 1.8;
     }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 48px 40px;
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
     }
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      color: #111;
-      margin-bottom: 8px;
+
+    a:hover {
+      text-decoration: underline;
     }
-    .meta {
+
+    .shell {
+      width: min(920px, calc(100% - 32px));
+      margin: 32px auto 48px;
+    }
+
+    .hero {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(250, 246, 239, 0.88)),
+        var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 13px;
-      color: #888;
-      margin-bottom: 36px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #eee;
-    }
-    h2 {
-      font-size: 17px;
       font-weight: 600;
-      color: #111;
-      margin: 32px 0 12px;
     }
+
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.15;
+    }
+
+    .subhead {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .meta-card {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.66);
+    }
+
+    .meta-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .notice,
+    .callout {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+
+    .notice {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .callout {
+      background: rgba(157, 91, 49, 0.08);
+      border-color: rgba(157, 91, 49, 0.2);
+    }
+
+    .callout strong {
+      color: var(--warning);
+    }
+
+    .content {
+      margin-top: 20px;
+      padding: 6px 0 0;
+    }
+
+    section {
+      margin-top: 18px;
+      padding: 26px 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 252, 247, 0.84);
+      box-shadow: 0 12px 32px rgba(62, 45, 31, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      line-height: 1.3;
+    }
+
     p {
+      margin: 0 0 12px;
       font-size: 15px;
-      margin-bottom: 12px;
-      color: #444;
     }
+
     ul {
+      margin: 0;
       padding-left: 20px;
-      margin-bottom: 12px;
     }
+
     li {
+      margin-bottom: 8px;
       font-size: 15px;
-      color: #444;
-      margin-bottom: 6px;
     }
-    .highlight {
-      background: #f0f4ff;
-      border-left: 4px solid #4f6ef7;
-      padding: 14px 18px;
-      border-radius: 4px;
-      margin: 16px 0;
-      font-size: 14px;
-      color: #333;
-    }
-    a { color: #4f6ef7; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid #eee;
+
+    .foot {
+      margin-top: 20px;
+      padding: 18px 8px 0;
+      color: var(--muted);
       font-size: 13px;
-      color: #999;
+      text-align: center;
     }
-    @media (max-width: 600px) {
-      .container { padding: 28px 20px; }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 20px, 920px);
+        margin-top: 10px;
+      }
+
+      .hero,
+      section {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
     }
   </style>
 </head>
 <body>
-<div class="container">
+  <main class="shell">
+    <header class="hero">
+      <span class="eyebrow">Privacy Policy</span>
+      <h1>OCity / 小森邻隐私政策</h1>
+      <p class="subhead">
+        本政策适用于应用包名 <strong>com.ocity.ocity</strong>。项目代码中主要使用
+        “OCity” 名称，移动端显示名当前为“小森邻”。
+      </p>
 
-  <h1>OCity 隐私政策</h1>
-  <div class="meta">
-    版本：1.0.0 &nbsp;|&nbsp; 发布日期：2025年4月3日 &nbsp;|&nbsp; 生效日期：2025年4月3日<br/>
-    开发者：智灵动力（北京）科技有限公司
-  </div>
+      <div class="meta">
+        <div class="meta-card">
+          <span class="meta-label">开发者</span>
+          智灵动力（北京）科技有限公司
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">版本</span>
+          v1.1.0
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">发布日期</span>
+          2026年4月3日
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">生效日期</span>
+          2026年4月3日
+        </div>
+      </div>
 
-  <div class="highlight">
-    本政策适用于 OCity（应用包名：com.ocity.ocity）。请在使用本应用前仔细阅读本隐私政策，
-    了解我们如何收集、使用和保护您的个人信息。如您不同意本政策，请停止使用本应用。
-  </div>
+      <div class="notice">
+        请您在使用本应用前仔细阅读本隐私政策，了解我们如何收集、使用、存储和保护您的个人信息。
+        当您注册、登录、使用 AI 对话、支付、统计同步等联网功能时，即表示您已知悉相关处理方式。
+      </div>
 
-  <h2>一、我们收集的信息</h2>
-  <p>我们仅收集为提供服务所必需的最少信息，具体如下：</p>
-  <ul>
-    <li><strong>账号信息：</strong>您注册或登录时提供的用户名、头像等基本信息。</li>
-    <li><strong>用户内容：</strong>您在应用中创建的角色、日记、任务等数据，仅存储在您的设备本地。</li>
-    <li><strong>AI对话内容：</strong>您与AI助手的对话内容，将通过加密传输发送至AI服务提供商以生成回复，我们不会长期存储您的对话内容。</li>
-    <li><strong>相册/图片：</strong>您主动选择上传的头像或图片，存储在本地，不上传至服务器。</li>
-    <li><strong>支付信息：</strong>通过支付宝完成支付时，我们仅获取支付结果（成功/失败），不获取您的银行卡或支付宝账号信息。</li>
-    <li><strong>设备信息：</strong>设备型号、操作系统版本，用于适配显示和问题排查，不用于追踪个人身份。</li>
-  </ul>
+      <div class="callout">
+        <strong>说明：</strong>根据当前项目代码，应用存在账号体系、AI 对话能力、支付宝支付能力以及用户行为统计同步能力；
+        未发现友盟、微信登录、极光推送、Firebase 等第三方 SDK 接入代码。
+      </div>
+    </header>
 
-  <h2>二、我们如何使用信息</h2>
-  <ul>
-    <li>提供并改善应用核心功能（角色管理、AI对话、任务规划等）</li>
-    <li>处理支付交易，核实支付状态</li>
-    <li>发送应用通知（任务提醒、更新通知等，您可随时在系统设置中关闭）</li>
-    <li>排查应用故障，优化用户体验</li>
-  </ul>
-  <p>我们<strong>不会</strong>将您的个人信息用于广告投放、出售给第三方或任何与上述目的无关的用途。</p>
+    <div class="content">
+      <section>
+        <h2>一、我们收集的信息</h2>
+        <ul>
+          <li><strong>账号信息：</strong>您注册或登录时提供的用户名、密码，以及找回密码所需的 3 个助记词。当前项目未发现手机号注册或邮箱注册流程。</li>
+          <li><strong>登录凭证：</strong>登录成功后产生的令牌等会话信息，用于维持登录状态和访问需要鉴权的接口。</li>
+          <li><strong>您主动填写或创建的内容：</strong>例如角色资料、写作内容、任务、关系图谱、聊天记录、相册选择结果、头像等。多数内容默认保存在您的设备本地。</li>
+          <li><strong>AI 对话内容：</strong>当您使用 AI 功能时，您的输入内容、上下文消息及生成请求会通过加密传输发送至我们的服务器接口，并由相关 AI 服务提供方处理后返回结果。</li>
+          <li><strong>支付相关信息：</strong>当您使用支付宝支付时，我们会处理订单号、支付金额、支付结果、商品信息等完成交易所必需的数据；我们不会直接获取您的银行卡密码或支付宝支付密码。</li>
+          <li><strong>使用统计信息：</strong>项目代码显示，应用可能同步用户名、安装标识、启动次数、页面浏览次数、页面停留时长、活跃时段、聊天消息数量和字数等统计信息；该统计信息不包含完整聊天正文。</li>
+          <li><strong>设备与网络信息：</strong>在联网请求、异常排查和兼容性适配过程中，可能处理必要的设备型号、操作系统版本、网络请求信息等。</li>
+        </ul>
+      </section>
 
-  <h2>三、第三方SDK及数据共享</h2>
-  <p>本应用集成了以下第三方服务，请参阅其各自隐私政策：</p>
-  <ul>
-    <li><strong>支付宝 SDK：</strong>用于应用内支付功能。
-      <a href="https://render.alipay.com/p/c/k2cx0tg8" target="_blank">支付宝隐私政策</a>
-    </li>
-    <li><strong>AI 对话服务：</strong>您的对话消息将加密发送至 AI 服务商以生成智能回复。</li>
-  </ul>
-  <p>除上述情况外，我们不会与任何第三方共享您的个人信息，以下情况除外：</p>
-  <ul>
-    <li>依据法律法规要求或政府机关的合法要求</li>
-    <li>为保护用户或公众安全的紧急情况</li>
-  </ul>
+      <section>
+        <h2>二、我们如何使用这些信息</h2>
+        <ul>
+          <li>用于完成注册、登录、身份验证、密码重置和账号安全保障。</li>
+          <li>用于提供应用核心功能，包括身份管理、写作记录、消息互动、AI 对话、钱包与订阅能力等。</li>
+          <li>用于发起和确认支付宝支付、同步交易状态、发放对应权益。</li>
+          <li>用于统计应用使用情况、优化页面结构、分析功能可用性并改进产品体验。</li>
+          <li>用于故障定位、服务安全维护、接口稳定性监测和异常处理。</li>
+        </ul>
+        <p>除实现产品功能、满足法律法规要求或保护服务安全所必需外，我们不会将您的个人信息出售给第三方，也不会将其用于与本政策无关的商业用途。</p>
+      </section>
 
-  <h2>四、我们申请的权限</h2>
-  <ul>
-    <li><strong>通知权限：</strong>用于发送任务提醒和应用通知，您可在系统设置中随时关闭。</li>
-    <li><strong>读取媒体图片/视频：</strong>用于选择头像或附件图片，仅在您主动操作时触发。</li>
-    <li><strong>存储读写：</strong>用于保存用户数据和应用缓存至本地存储。</li>
-    <li><strong>网络访问：</strong>用于AI对话、支付等需要联网的功能。</li>
-    <li><strong>震动：</strong>用于通知提醒的震动反馈。</li>
-  </ul>
+      <section>
+        <h2>三、数据存储与处理方式</h2>
+        <ul>
+          <li>项目代码显示，角色、写作、关系、部分聊天记录、图片路径等大量内容默认保存在您的设备本地。</li>
+          <li>登录会话等敏感信息会通过加密方式保存，例如使用安全存储能力保存会话凭证。</li>
+          <li>当您使用登录、AI、支付、公告、头像框目录、统计同步等功能时，相关必要数据会通过 HTTPS 发送到我们的服务器。</li>
+          <li>AI 对话记录在客户端存在本地保存逻辑，便于您查看历史会话和继续对话。</li>
+          <li>如您删除本地内容、退出登录、执行导出或清理操作，相关本地数据会随您的操作发生变化。</li>
+        </ul>
+      </section>
 
-  <h2>五、数据存储与安全</h2>
-  <ul>
-    <li>您的角色、日记、任务等核心数据<strong>仅存储在您的设备本地</strong>，不上传至云端。</li>
-    <li>敏感数据（如用户凭证）使用加密存储（flutter_secure_storage）。</li>
-    <li>与服务器的数据传输均采用 HTTPS 加密。</li>
-    <li>我们不会在服务器长期存储您的个人内容。</li>
-  </ul>
+      <section>
+        <h2>四、第三方服务与 SDK</h2>
+        <p>根据当前项目代码，我们接入或使用了以下第三方能力：</p>
+        <ul>
+          <li><strong>支付宝 SDK：</strong>用于发起 App 内支付、拉起支付宝客户端并接收支付结果。
+            <a href="https://render.alipay.com/p/c/k2cx0tg8" target="_blank" rel="noreferrer">查看支付宝隐私政策</a>
+          </li>
+          <li><strong>AI 服务能力：</strong>项目中存在 <code>DeepSeekService</code>，用于处理 AI 聊天与相关生成能力。您输入的消息会被发送到 AI 处理链路中。</li>
+        </ul>
+        <p>根据当前仓库代码，未发现友盟统计、微信登录、极光推送、Firebase Crashlytics 等第三方 SDK 的接入实现。如果您后续新增相关服务，建议同步更新本政策。</p>
+      </section>
 
-  <h2>六、未成年人保护</h2>
-  <p>本应用不面向14周岁以下未成年人。如果我们发现在未经监护人同意的情况下收集了未成年人的个人信息，我们将尽快删除相关数据。</p>
+      <section>
+        <h2>五、我们申请或使用的系统权限</h2>
+        <ul>
+          <li><strong>网络权限：</strong>用于登录、AI 对话、支付、公告获取、头像框目录同步和统计上传。</li>
+          <li><strong>通知权限：</strong>用于任务提醒、消息提醒或其他通知展示。</li>
+          <li><strong>相册/媒体读取权限：</strong>用于您主动选择头像、图片或相关媒体内容。</li>
+          <li><strong>本地存储相关权限：</strong>用于保存本地数据、缓存图片、导出备份和恢复内容。</li>
+          <li><strong>震动权限：</strong>用于消息提示和交互反馈。</li>
+          <li><strong>相机/麦克风权限：</strong>当前 iOS 配置中声明了相关用途描述，仅在您主动使用拍摄或相关媒体功能时才会调用。</li>
+        </ul>
+      </section>
 
-  <h2>七、您的权利</h2>
-  <p>您随时可以：</p>
-  <ul>
-    <li>在应用设置中查看、修改或删除您的个人信息</li>
-    <li>注销账号，注销后我们将删除与您账号关联的所有数据</li>
-    <li>通过下方联系方式申请导出或删除您的数据</li>
-  </ul>
+      <section>
+        <h2>六、数据共享、转让与公开披露</h2>
+        <ul>
+          <li>我们仅会在提供支付、AI 处理等必要服务时，与对应服务提供方共享完成该功能所必需的数据。</li>
+          <li>除法律法规要求、行政司法机关依法提出要求，或为保护您及公众的人身财产安全所必需外，我们不会擅自向无关第三方披露您的个人信息。</li>
+          <li>如发生主体变更、业务重组或隐私政策重大调整，我们会通过合理方式向您告知。</li>
+        </ul>
+      </section>
 
-  <h2>八、隐私政策的更新</h2>
-  <p>我们可能会不时更新本隐私政策。更新后，我们将在应用内通知您，并更新页面顶部的"发布日期"。重大变更将以显著方式通知您，继续使用应用即视为您接受更新后的政策。</p>
+      <section>
+        <h2>七、您的权利</h2>
+        <ul>
+          <li>您可以查看、修改或删除您在应用内主动创建的大部分本地内容。</li>
+          <li>您可以停止使用相关联网功能，或通过删除应用、清理本地数据等方式停止后续本地存储。</li>
+          <li>如您需要就账号、支付、数据删除、隐私权行使等事项联系我们，可通过本页面底部方式提出申请。</li>
+        </ul>
+      </section>
 
-  <h2>九、联系我们</h2>
-  <p>如对本隐私政策有任何疑问，或需要行使您的数据权利，请通过以下方式联系我们：</p>
-  <ul>
-    <li><strong>公司名称：</strong>智灵动力（北京）科技有限公司</li>
-    <li><strong>邮箱：</strong><a href="mailto:privacy@zeelin.cn">privacy@zeelin.cn</a></li>
-    <li><strong>官网：</strong><a href="https://ocity.zeelin.cn" target="_blank">https://ocity.zeelin.cn</a></li>
-  </ul>
-  <p>我们将在收到请求后 <strong>15个工作日内</strong>回复您。</p>
+      <section>
+        <h2>八、未成年人保护</h2>
+        <p>如您为未成年人，请在监护人指导下阅读并决定是否使用本应用。若我们发现存在违反法律法规的未成年人个人信息处理情形，将依法采取相应措施。</p>
+      </section>
 
-  <footer>
-    © 2025 智灵动力（北京）科技有限公司 &nbsp;|&nbsp; OCity v1.0.2 &nbsp;|&nbsp;
-    本文档最后更新于 2025年4月3日
-  </footer>
+      <section>
+        <h2>九、隐私政策的更新</h2>
+        <p>我们可能根据产品功能变化、法律法规要求或服务调整更新本政策。更新后的版本会在本页面发布，并以新的发布日期、生效日期为准。若更新会显著影响您的权利义务，我们会通过更显著的方式进行提示。</p>
+      </section>
 
-</div>
+      <section>
+        <h2>十、联系我们</h2>
+        <ul>
+          <li><strong>公司名称：</strong>智灵动力（北京）科技有限公司</li>
+          <li><strong>联系邮箱：</strong><a href="mailto:privacy@zeelin.cn">privacy@zeelin.cn</a></li>
+          <li><strong>官方网站：</strong><a href="https://ocity.zeelin.cn" target="_blank" rel="noreferrer">https://ocity.zeelin.cn</a></li>
+        </ul>
+        <p>如您对本隐私政策有疑问，或希望申请访问、更正、删除相关信息，可通过上述方式联系我们。我们会在合理期限内处理您的请求。</p>
+      </section>
+    </div>
+
+    <footer class="foot">
+      © 2026 智灵动力（北京）科技有限公司 · OCity / 小森邻 · 本页最后更新于 2026年4月3日
+    </footer>
+  </main>
 </body>
 </html>
